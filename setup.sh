@@ -115,16 +115,33 @@ EOF
 echo "=== Создаю папки для игр ==="
 mkdir -p ~/Games/ROMs
 mkdir -p ~/bin
+mkdir -p ~/.local/share/applications
 
 # Копируем сканер если клонировали репу
 if [[ -f game_scanner.py ]]; then
   cp game_scanner.py ~/bin/
   chmod +x ~/bin/game_scanner.py
 else
-  # если через curl, скачиваем
   curl -fsSL https://raw.githubusercontent.com/loktevkostya98/debian-plasma-travelmate-setup/main/game_scanner.py -o ~/bin/game_scanner.py
   chmod +x ~/bin/game_scanner.py
 fi
+
+# Калибровка батареи
+curl -fsSL https://raw.githubusercontent.com/loktevkostya98/debian-plasma-travelmate-setup/main/battery-calibrate.sh -o ~/bin/battery-calibrate.sh
+chmod +x ~/bin/battery-calibrate.sh
+
+# Ярлык для калибровки батареи
+cat > ~/.local/share/applications/battery-calibrate.desktop << 'EOF'
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Калибровка батареи
+Comment=Калибровка fuel gauge батареи TravelMate
+Exec=konsole -e %h/bin/battery-calibrate.sh
+Icon=battery
+Terminal=false
+Categories=System;Utility;
+EOF
 
 echo "=== Настраиваю автозапуск сканера ==="
 mkdir -p ~/.config/systemd/user
@@ -142,5 +159,5 @@ echo "=== Готово! ==="
 echo "Перезагрузись и выбери Plasma в логине."
 echo "ROM-ы клади в ~/Games/ROMs/<система>/"
 echo "Сканер сам запустится при старте сессии."
-echo "Ручной запуск: python3 ~/bin/game_scanner.py --help"
+echo "Калибровка батареи: в меню приложений ищи \"Калибровка батареи\" или запусти ~/bin/battery-calibrate.sh"
 echo "Заебумба завершена."
