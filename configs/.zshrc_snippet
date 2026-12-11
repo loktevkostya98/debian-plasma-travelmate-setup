@@ -1,0 +1,14 @@
+# Добавь это в конец ~/.zshrc если не поставилось автоматом
+
+eval "$(starship init zsh)"
+
+# полезные алиасы
+alias ll='ls -la'
+alias la='ls -A'
+alias l='ls -CF'
+alias ..='cd ..'
+alias ...='cd ../..'
+alias update='sudo apt update && sudo apt upgrade -y'
+alias install='sudo apt install'
+alias search='apt search'
+alias cls='clear'
