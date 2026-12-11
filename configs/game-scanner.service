@@ -1,0 +1,11 @@
+[Unit]
+Description=RetroArch Game Scanner
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/bin/game_scanner.py --roms %h/Games/ROMs --download-covers
+RemainAfterExit=yes
+
+[Install]
+WantedBy=default.target
