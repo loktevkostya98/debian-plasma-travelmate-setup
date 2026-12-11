@@ -126,8 +126,21 @@ else
   chmod +x ~/bin/game_scanner.py
 fi
 
+echo "=== Настраиваю автозапуск сканера ==="
+mkdir -p ~/.config/systemd/user
+mkdir -p ~/.config/autostart
+
+# Systemd user service
+curl -fsSL https://raw.githubusercontent.com/loktevkostya98/debian-plasma-travelmate-setup/main/configs/game-scanner.service -o ~/.config/systemd/user/game-scanner.service
+systemctl --user daemon-reload
+systemctl --user enable --now game-scanner.service || true
+
+# Plasma autostart desktop (на всякий случай)
+curl -fsSL https://raw.githubusercontent.com/loktevkostya98/debian-plasma-travelmate-setup/main/configs/game-scanner.desktop -o ~/.config/autostart/game-scanner.desktop
+
 echo "=== Готово! ==="
 echo "Перезагрузись и выбери Plasma в логине."
 echo "ROM-ы клади в ~/Games/ROMs/<система>/"
-echo "Сканер: python3 ~/bin/game_scanner.py --help"
+echo "Сканер сам запустится при старте сессии."
+echo "Ручной запуск: python3 ~/bin/game_scanner.py --help"
 echo "Заебумба завершена."
