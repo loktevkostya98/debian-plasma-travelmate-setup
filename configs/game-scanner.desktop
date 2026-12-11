@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Game Scanner
+Comment=Scan ROMs and update RetroArch playlists
+Exec=python3 %h/bin/game_scanner.py --roms %h/Games/ROMs --download-covers
+X-GNOME-Autostart-enabled=true
+X-KDE-autostart-after=panel
+OnlyShowIn=KDE;
