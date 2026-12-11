@@ -24,6 +24,7 @@ chmod +x setup.sh
 - Настраивает zsh + starship с пиздатым промптом
 - Ставит RetroArch + коры
 - Кладёт Python-скрипт `game_scanner.py` для скана ROM-ов, генерации плейлистов RetroArch и скачивания обложек/описаний
+- **Настраивает автоматический запуск сканера при старте сессии** (systemd user service + Plasma autostart)
 
 ## После установки
 
@@ -31,7 +32,9 @@ chmod +x setup.sh
 
 ROM-ы клади в `~/Games/ROMs/<system>/`
 
-Запусти сканер:
+Сканер **сам запустится** при входе в систему и обновит плейлисты + попытается скачать обложки.
+
+Ручной запуск если надо:
 
 ```bash
 python3 ~/bin/game_scanner.py --roms ~/Games/ROMs --download-covers
@@ -40,5 +43,12 @@ python3 ~/bin/game_scanner.py --roms ~/Games/ROMs --download-covers
 ## Настройка терминала
 
 Стоит zsh + starship. Конфиги в `~/.config/starship.toml` и `~/.zshrc`.
+
+## Автозапуск сканера
+
+Включён через:
+- `systemctl --user status game-scanner` — статус
+- Файл: `~/.config/systemd/user/game-scanner.service`
+- И Plasma autostart: `~/.config/autostart/game-scanner.desktop`
 
 Заебумба получилось. Если что не так — пиши.
