@@ -1,6 +1,8 @@
-# Debian 13 Plasma Setup for TravelMate
+# Debian 13 Plasma Setup for Samsung NP530U3B
 
 Одна команда — и у тебя настроенный Plasma + полезный софт + терминал + RetroArch + сканер игр с обложками.
+
+Под i3 + 8GB оперативки на Samsung NP530U3B.
 
 ## Быстрый старт
 
