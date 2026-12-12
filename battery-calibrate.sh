@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Калибровка батареи Acer TravelMate B113 (и похожих)
+# Калибровка батареи Samsung NP530U3B (и похожих ultrabook)
 # Только fuel gauge. Никакого форса токов и обхода защит.
 
 set -euo pipefail
@@ -12,7 +12,7 @@ if [[ ! -d "$BAT" ]]; then
   exit 1
 fi
 
-echo "=== Калибровка батареи ===" | tee -a "$LOG"
+echo "=== Калибровка батареи Samsung NP530U3B ===" | tee -a "$LOG"
 echo "$(date)" | tee -a "$LOG"
 
 get_status() {
