@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-echo "=== Debian 13 Plasma TravelMate Setup ==="
-echo "Заебумба начинается..."
+echo "=== Debian 13 Plasma Setup for Samsung NP530U3B ==="
+echo "Заебумба начинается... (i3 / 8GB)"
 
 # Проверка root
 if [[ $EUID -eq 0 ]]; then
@@ -136,7 +136,7 @@ cat > ~/.local/share/applications/battery-calibrate.desktop << 'EOF'
 Version=1.0
 Type=Application
 Name=Калибровка батареи
-Comment=Калибровка fuel gauge батареи TravelMate
+Comment=Калибровка fuel gauge батареи Samsung NP530U3B
 Exec=konsole -e %h/bin/battery-calibrate.sh
 Icon=battery
 Terminal=false
